@@ -20,7 +20,7 @@ The original GitHub repository was taken down. Old launchers can still try to co
 
 ### Keep other WebView2 apps online
 
-**Avoid blocking the shared Windows WebView2 runtime.** The optional [private WebView2 guide](WEBVIEW2.md) for v0.9.2 explains how to scope a third rule to a dedicated Microsoft runtime. The [open-source PowerShell helper](VodkaIsolation.ps1) supports preview, installation, verification, launch and removal. It does not upload files or change global WebView2 settings. [Tests](VodkaIsolation.Tests.ps1) and [MIT license for the helper](LICENSE-WebView2.txt) are included.
+**Avoid blocking the shared Windows WebView2 runtime.** The optional [private WebView2 guide](WEBVIEW2.md) for v0.9.2 explains how to scope a third rule to a dedicated Microsoft runtime. The [open-source PowerShell helper](VodkaIsolation.ps1) supports preview, installation, verification, launch and removal. Use the [optional menu](WEBVIEW2.md#optional-menu) to select files without typing paths. It does not upload files or change global WebView2 settings. [Tests](VodkaIsolation.Tests.ps1) and [MIT license for the helper](LICENSE-WebView2.txt) are included.
 
 **Experimental.** The rule logic has been tested in memory. Live launcher compatibility and network isolation remain unverified. Other helpers can still connect. Use the guide's Start command every time if you choose this setup.
 

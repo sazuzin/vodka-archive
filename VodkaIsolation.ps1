@@ -82,6 +82,11 @@ function Assert-VodkaPrivateRuntime([string] $Browser) {
         [IO.Path]::GetFileName($Browser) -ne 'msedgewebview2.exe') {
         throw 'Only the dedicated WebView2.Fixed subfolder is supported.'
     }
+    Assert-VodkaRuntimeFiles $Browser
+}
+
+function Assert-VodkaRuntimeFiles([string] $Browser) {
+    $dir = [IO.Path]::GetDirectoryName($Browser)
     if (-not [IO.File]::Exists($Browser)) { throw 'Dedicated runtime missing. See the Fixed Version setup guide.' }
     foreach ($file in @($Browser, [IO.Path]::Combine($dir,'msedge.dll'))) {
         Assert-VodkaLocalPath $file

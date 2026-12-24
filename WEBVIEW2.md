@@ -5,7 +5,7 @@
 
 **Leave the Windows copy of `msedgewebview2.exe` alone.** Blocking it can break network features in unrelated apps. This helper targets a dedicated Microsoft Fixed Version runtime inside one VODKA installation. It never changes the shared runtime, system proxy, firewall defaults, or global environment variables.
 
-The [MIT license](LICENSE-WebView2.txt) covers the two PowerShell files and this guide only. VODKA and Microsoft components are separate.
+The [MIT license](LICENSE-WebView2.txt) covers the PowerShell scripts, menu launcher and this guide only. VODKA and Microsoft components are separate.
 
 The script sets two WebView2 variables on the launcher process. Its children inherit those values. Firewall rules block outbound traffic on all profiles for these exact paths relative to the installation folder.
 
@@ -16,6 +16,17 @@ The script sets two WebView2 variables on the launcher process. Its children inh
 | Private WebView2 | `WebView2.Fixed\msedgewebview2.exe` |
 
 **Limits.** Only those three paths are covered. Other programs, including an external browser, can still connect. The launcher can ignore the requested runtime. The child check happens after launch and cannot prevent a first connection or detect every later process. For guaranteed offline operation, use a separate environment with networking disabled. Keep antivirus protection enabled.
+
+## Optional menu
+
+Download or clone this repository to a trusted folder separate from VODKA. Keep [VodkaMenu.cmd](VodkaMenu.cmd), [VodkaMenu.ps1](VodkaMenu.ps1) and [VodkaIsolation.ps1](VodkaIsolation.ps1) together. Review all three before use. The menu requests `RemoteSigned` for its PowerShell process only. It does not change system policy. Follow your organization's rules. If Windows blocks downloaded scripts, stop and verify their source and contents. Avoid running scripts from shared or untrusted directories.
+
+1. Verify the original ZIP and download the [Microsoft Fixed Version x64 CAB](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download). Keep its original filename. Use a fresh package from Microsoft. The script checks two Microsoft signatures after extraction, so a filename alone is insufficient.
+2. Open **VodkaMenu.cmd** normally. Choose **1** to prepare the runtime and select the launcher and CAB. Confirm with **PREPARE**. This extracts the CAB inside the application directory, checks the files, and runs Plan. On Windows 10 it also grants the app-container permissions described below to the new runtime folder. It never replaces an existing runtime. A failed extraction may leave a local `WebView2-Setup-*` staging folder. If you already prepared the runtime, choose **2** for Plan.
+3. Once Plan passes, right-click **VodkaMenu.cmd** and choose **Run as administrator**. Choose **1** and confirm **Install**. This window can only install or remove firewall rules. Close it when done.
+4. Open the menu normally, choose **3** to check, then reopen and choose **4** to start. Do the first test offline. Always use this Start option. To undo, use **2** in the administrator menu and confirm **Remove** before deleting the app.
+
+The menu asks for the launcher every time and saves no selection. Windows may remember file dialogs. The menu does not download packages or accept licenses. The procedure below offers the same controls without the menu.
 
 ## Set up once
 

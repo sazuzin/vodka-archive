@@ -96,4 +96,7 @@ Confirm-VodkaRejection { Assert-VodkaPolicy $fake } 'exclusions'
 $fake.Excluded=$false
 $fake.LocalPolicyModifyState=1
 Confirm-VodkaRejection { Assert-VodkaPolicy $fake } 'ineffective'
+. (Join-Path $PSScriptRoot 'VodkaMenu.ps1') -TestMenu
+Confirm-VodkaRejection { Get-VodkaCabFolder $PSScriptRoot } 'Unexpected CAB layout'
+Confirm-VodkaRejection { Assert-VodkaRuntimeFiles (Join-Path $PSScriptRoot 'missing.exe') } 'Dedicated runtime missing'
 Write-Output "$script:passed checks passed. No firewall changes or app launches."
