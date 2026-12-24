@@ -10,8 +10,13 @@ This repository contains the release catalog and reference checksums. [Original 
 
 Choose **Download ZIP** next to your version in the [release table](#releases). The link downloads the original portable Windows x64 package from the listed mirror. The ZIP includes the launcher and the matching runtime. The 11 rows marked **Unavailable** document releases for which no verifiable ZIP was found.
 
-Follow the [Windows setup and privacy guide](WINDOWS-SETUP.md) to verify the package, block outbound traffic, and configure the launcher. The guide includes a setup prompt for Codex or Claude.
+Follow the [Windows setup and privacy guide](WINDOWS-SETUP.md) for installation, firewall steps, and a setup prompt for Codex or Claude.
 
+## Verify and block outbound traffic before launch
+
+The original GitHub repository was taken down. Old launchers can still try to contact update addresses built into those releases. If an old domain expires or changes hands, its new operator can change where a link leads or serve a different file at the same address. [Original project takedown notice](https://github.com/github/dmca/blob/master/2026/12/2026-12-22-take-two.md) · [ICANN guidance on expired domains](https://www.icann.org/resources/pages/lost-domain-names)
+
+**Before running VODKA, verify the ZIP against the archived SHA-256 for that exact release and block outbound traffic for both executables.** Use the hashes recorded in this catalog as a reference independent of the download link. Skip the built-in updater and use manually verified packages for version changes. [Firewall setup instructions](WINDOWS-SETUP.md#2-block-outbound-traffic-before-first-launch)
 
 ## Verify a ZIP on Windows
 
@@ -21,7 +26,7 @@ Open PowerShell in the folder containing the ZIP and run the command below. If y
 (Get-FileHash -LiteralPath 'vodka-win64.zip' -Algorithm SHA256).Hash.ToLowerInvariant()
 ```
 
-Compare all 64 characters with the SHA-256 for the exact version and package. These checksums apply to the portable Windows x64 ZIP. A match establishes that the file has the same SHA-256 as the reference. Trust in the reference depends on the listed source.
+Compare all 64 characters with the archived SHA-256 for the exact version and package. Stop if the hash differs or the catalog has no matching reference. A matching hash checks file integrity against that reference. Assess the trustworthiness of the reference and the software separately.
 
 ## Releases
 

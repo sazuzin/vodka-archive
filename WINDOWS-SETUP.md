@@ -10,19 +10,21 @@ This guide covers the portable Windows x64 package. Use [the release table](READ
    (Get-FileHash -LiteralPath 'vodka-win64.zip' -Algorithm SHA256).Hash.ToLowerInvariant()
    ```
 
-2. Compare the entire hash with the entry for that version. If it differs, discard the download and check that you selected the correct package.
+2. Compare the entire hash with the archived entry for that exact version in the [release table](README.md#releases). Use a reference recorded separately from the download. A host that serves a modified ZIP can also serve a matching checksum. Stop if the hash differs or the reference is missing.
 3. Extract the whole ZIP to a writable, version-specific folder such as `C:\Games\VODKA\v0.9.2`. Keep the launcher beside the matching runtime. For an existing installation, close VODKA and back up the save and settings locations shown in the launcher before experimenting with another release.
 
 ## 2. Block outbound traffic before first launch
 
-Start with a Windows Defender Firewall outbound block for `vodka-launcher.exe`. To cover the runtime as well, add the same kind of rule for the `vodka.exe` in that folder. Each rule applies to one executable at one full path. Add rules for a new folder when switching versions. Keep Windows Firewall enabled for your active network profile.
+GitHub took down the original project repository. Archived launchers can still have old update or download addresses built in. If one of those domains expires or changes hands, a new operator could redirect requests, serve a different file, or receive connection data from clients that still use the old address. This is a general risk with abandoned software and its infrastructure. [Original project takedown notice](https://github.com/github/dmca/blob/master/2026/12/2026-12-22-take-two.md) · [ICANN guidance on expired domains](https://www.icann.org/resources/pages/lost-domain-names)
+
+After verifying the ZIP, add a Windows Defender Firewall outbound block for **both** executables in the extracted folder before opening either one. Apply a separate rule to the launcher and the runtime. Each rule covers one full executable path, so add rules for a new folder when switching versions. Keep Windows Firewall enabled for your active network profile. If you need the entire session offline, disconnect the network while VODKA is running. Helper processes can have separate network access.
 
 **Windows interface**
 
 1. With VODKA closed, open **Windows Defender Firewall with Advanced Security** from Start.
 2. Select **Outbound Rules → New Rule → Program**. Choose **This program path** and browse to `vodka-launcher.exe` in the extracted folder.
 3. Choose **Block the connection**, select **Domain**, **Private**, and **Public**, and name the rule so you can identify its version and executable.
-4. For runtime blocking, repeat with that folder’s `vodka.exe`. In **Outbound Rules**, open each new rule and confirm it is enabled, blocks the connection, and targets the intended path under **Programs and Services**. To undo a rule, right-click it and select **Disable Rule**.
+4. Repeat for the runtime in the same folder, `vodka.exe`. In **Outbound Rules**, open each new rule and confirm it is enabled, blocks the connection, and targets the intended path under **Programs and Services**. To undo a rule, right-click it and select **Disable Rule**.
 
 **PowerShell alternative**
 
@@ -42,7 +44,7 @@ $rule | Get-NetFirewallApplicationFilter | Format-List Program
 
 To undo the example rule from an elevated PowerShell window, run `Disable-NetFirewallRule -Name 'VODKA-v0.9.2-Launcher-Block-Outbound'`. Use the exact rule name you assigned for each executable. [Microsoft Defender Firewall documentation](https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/) · [PowerShell firewall rule reference](https://learn.microsoft.com/en-us/powershell/module/netsecurity/new-netfirewallrule)
 
-Blocking the launcher prevents its online update checks and built-in runtime downloads. Obtain any needed dependencies separately from their official publishers. In releases that expose **Install runtimes automatically** under **Settings → Launcher**, turn it off to avoid attempted downloads. This setting is separate from the firewall rule.
+Blocking the launcher prevents its online update checks and built-in runtime downloads. Leave it blocked and use manually verified ZIPs to change versions. Obtain any needed dependencies separately from their official publishers. In releases that expose **Install runtimes automatically** under **Settings → Launcher**, turn it off to avoid attempted downloads. This setting is separate from the firewall rule.
 
 ## 3. Configure and launch
 
@@ -56,12 +58,13 @@ Blocking the launcher prevents its online update checks and built-in runtime dow
 ```text
 Help me set up a portable Windows x64 VODKA release from this repository.
 Ask me which release I want and which local folder to use. Read the catalog
-and Windows setup guide. Download the listed package from its mirror,
-verify its SHA-256 against the exact release, and stop if it differs.
+and Windows setup guide. Download the listed package from its mirror.
+Compare its SHA-256 with the archived hash for that exact release and stop
+if the hash differs or is missing.
 Extract to a new version-specific folder. Preserve existing saves, settings,
-and shader caches. Before starting the launcher, show me the app-specific
-outbound firewall rules for the launcher and optional runtime, and ask me
-before applying them. Confirm the effective rules and their paths. Then help
+and shader caches. Before launching, show me the outbound firewall rules
+for both executables and ask me before applying them. Confirm the effective
+rules and paths and leave the built-in updater unused. Then help
 me select folders and configure graphics and shader preparation in the
 launcher. Keep usernames, local paths, save contents, and logs out of any
 published files or messages.
