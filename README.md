@@ -28,13 +28,23 @@ Open PowerShell in the folder containing the ZIP and run the command below. If y
 
 Compare all 64 characters with the archived SHA-256 for the exact version and package. Stop if the hash differs or the catalog has no matching reference. A matching hash checks file integrity against that reference. Assess the trustworthiness of the reference and the software separately.
 
+## v0.9.2 — local verification
+
+On 2026-12-24 (UTC), we personally checked a locally held copy of the v0.9.2 portable Windows x64 ZIP using PowerShell `Get-FileHash -Algorithm SHA256`.
+
+- **File size:** 28,463,785 bytes.
+- **Computed SHA-256:** `8661734d7297ecf32f295c882f81f193d0ed5b208aa2a840608133d46a92fb3c`
+- **Result:** exact match with the published reference checksum for the original v0.9.2 portable release, corroborated by [GTA6 PC Port Status](https://gta6pcportstatus.com/projects/vodka/) and [GTAVI Mods](https://gta6-leonidamods.com/guides/vodka/).
+
+This verification applies to the local ZIP checked on that date, not necessarily to what any mirror serves now. It is an integrity check, not a guarantee that the software is safe. Always hash your own downloaded copy and compare it with the reference before extracting or running it.
+
 ## Releases
 
 **ZIP verified** means that a copy matched the cited SHA-256. **Historical record** means that release notes were available and a checksum is listed where one could be found. The [checksum manifest](SHA256SUMS.txt) lists the 40 verified ZIPs.
 
 | Version | Windows x64 ZIP | Date (UTC) | Channel | ZIP SHA-256 | Verification | SHA-256 source |
 | --- | --- | --- | --- | --- | --- | --- |
-| [v0.9.2](https://git.gtahub.st/github/git.vodka.build--skuza--vodka/releases#release-16008) | [Download ZIP](https://git.gtahub.st/AlphaJack/vodka_backup/releases/download/v0.9.2/vodka-win64.zip) | 2026-12-23 | Stable | `8661734d7297ecf32f295c882f81f193d0ed5b208aa2a840608133d46a92fb3c` | ZIP verified | [Manifest in third-party backup](https://git.gtahub.st/AlphaJack/vodka_backup/releases/download/v0.9.2/SHA256SUMS.txt) · [Independent record](https://gta6pcportstatus.com/projects/vodka/) |
+| [v0.9.2](https://git.gtahub.st/github/git.vodka.build--skuza--vodka/releases#release-16008) | [Download ZIP](https://git.gtahub.st/AlphaJack/vodka_backup/releases/download/v0.9.2/vodka-win64.zip) | 2026-12-23 | Stable | `8661734d7297ecf32f295c882f81f193d0ed5b208aa2a840608133d46a92fb3c` | [Local ZIP verified (2026-12-24)](#v092--local-verification) | [Manifest in third-party backup](https://git.gtahub.st/AlphaJack/vodka_backup/releases/download/v0.9.2/SHA256SUMS.txt) · [Independent record](https://gta6pcportstatus.com/projects/vodka/) |
 | [v0.9.1](https://git.gtahub.st/github/git.vodka.build--skuza--vodka/releases/tag/v0.9.1) | [Download ZIP](https://git.gtahub.st/github/git.vodka.build--skuza--vodka/releases/download/v0.9.1/vodka-win64.zip) | 2026-12-23 | Stable | `4d03d6493c246b33a69490f38fe852b56cd525ea1ff137b9d4b28b870410e068` | ZIP verified | [Archived checksum manifest](https://git.gtahub.st/github/git.vodka.build--skuza--vodka/releases/download/v0.9.1/SHA256SUMS.txt) |
 | [v0.9.0](https://git.gtahub.st/github/skuza-oss--vodka/releases/tag/v0.9.0) | [Download ZIP](https://git.gtahub.st/github/skuza-oss--vodka/releases/download/v0.9.0/vodka-win64.zip) | 2026-12-22 | Stable | `c748557fd805ee45d5ee331cae6b08790b490f0882333018be9ce4759eaa437e` | ZIP verified | [Archived checksum manifest](https://git.gtahub.st/github/skuza-oss--vodka/releases/download/v0.9.0/SHA256SUMS.txt) |
 | [v0.9.0-rc.4](https://git.gtahub.st/github/skuza-oss--vodka/releases/tag/v0.9.0-rc.4) | [Download ZIP](https://git.gtahub.st/github/skuza-oss--vodka/releases/download/v0.9.0-rc.4/vodka-win64.zip) | 2026-12-21 | Release candidate | `5de3c4e891f360195c30c3c4aee7449c113c63b140f694f6e9120a0e4d4d2d56` | ZIP verified | [Original release (removed)](https://github.com/skuza-oss/vodka/releases/tag/v0.9.0-rc.4) · [Archived checksum manifest](https://git.gtahub.st/github/skuza-oss--vodka/releases/download/v0.9.0-rc.4/SHA256SUMS.txt) |
