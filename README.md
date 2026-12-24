@@ -18,12 +18,6 @@ The original GitHub repository was taken down. Old launchers can still try to co
 
 **Before running VODKA, verify the ZIP against the archived SHA-256 for that exact release and block outbound traffic for both executables.** Use the hashes recorded in this catalog as a reference independent of the download link. Skip the built-in updater and use manually verified packages for version changes. [Firewall setup instructions](WINDOWS-SETUP.md#2-block-outbound-traffic-before-first-launch)
 
-### Keep other WebView2 apps online
-
-**Avoid blocking the shared Windows WebView2 runtime.** The optional [private WebView2 guide](WEBVIEW2.md) for v0.9.2 explains how to scope a third rule to a dedicated Microsoft runtime. The [open-source PowerShell helper](VodkaIsolation.ps1) supports preview, installation, verification, launch and removal. Use the [optional menu](WEBVIEW2.md#optional-menu) to select files without typing paths. It does not upload files or change global WebView2 settings. [Tests](VodkaIsolation.Tests.ps1) and [MIT license for the helper](LICENSE-WebView2.txt) are included.
-
-**Experimental.** The rule logic has been tested in memory. Live launcher compatibility and network isolation remain unverified. Other helpers can still connect. Use the guide's Start command every time if you choose this setup.
-
 ## Verify a ZIP on Windows
 
 Open PowerShell in the folder containing the ZIP and run the command below. If your file has a different name, replace the filename in the command.
