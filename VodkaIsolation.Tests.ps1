@@ -52,6 +52,16 @@ Confirm-VodkaTest ($info.EnvironmentVariables['WEBVIEW2_USER_DATA_FOLDER'] -eq (
 Confirm-VodkaTest ($before -eq $env:WEBVIEW2_BROWSER_EXECUTABLE_FOLDER -and $profileBefore -eq $env:WEBVIEW2_USER_DATA_FOLDER) 'parent environment unchanged'
 Confirm-VodkaTest (-not $info.UseShellExecute -and $info.FileName -eq $targets[0].Path) 'direct child launch configuration'
 
+$sample = @(
+    [pscustomobject]@{ ProcessName='msedgewebview2'; Parent=@{Id=17}; Path=$targets[2].Path }
+    [pscustomobject]@{ ProcessName='msedgewebview2'; Parent=@{Id=99}; Path='other' }
+    [pscustomobject]@{ ProcessName='another'; Parent=@{Id=17}; Path='unrelated' }
+    [pscustomobject]@{ ProcessName='msedgewebview2'; Parent=$null; Path='unknown' }
+)
+$selected = @(Select-VodkaWebViewChild $sample 17)
+Confirm-VodkaTest ($selected.Count -eq 1 -and $selected[0].ExecutablePath -eq $targets[2].Path) 'ignore unrelated WebView2 processes'
+Confirm-VodkaTest (@(Select-VodkaWebViewChild $sample 123).Count -eq 0) 'no match for another launcher'
+Confirm-VodkaTest (@(Select-VodkaWebViewChild @() 17).Count -eq 0) 'empty process list'
 $validChild = [pscustomobject]@{ ExecutablePath=$targets[2].Path }
 $otherChild = [pscustomobject]@{ ExecutablePath=(Join-Path $PSScriptRoot 'shared\msedgewebview2.exe') }
 $unknownChild = [pscustomobject]@{ ExecutablePath=$null }

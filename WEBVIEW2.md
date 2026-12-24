@@ -53,7 +53,7 @@ The menu asks for the launcher every time and saves no selection. Windows may re
 
 ## Check, install and start
 
-**1. Preview without changes.** Plan checks the two v0.9.2 executable hashes, Microsoft signatures on the private browser and its main DLL, the runtime layout, local firewall policy and access to process information. A missing managed rule is normal before installation. The hash check only covers the two VODKA executables. Keep verifying the ZIP separately.
+**1. Preview without changes.** Plan checks the two v0.9.2 executable hashes, Microsoft signatures on the private browser and its main DLL, the runtime layout, local firewall policy and access to process information. A missing managed rule is normal before installation. If Windows PowerShell cannot inspect processes through CIM, run Plan and Start from a normal PowerShell 7 window. The helper can use the Parent property there without changing Windows permissions. If neither check works, do not launch. The hash check only covers the two VODKA executables. Keep verifying the ZIP separately.
 
 ```powershell
 .\VodkaIsolation.ps1 -Mode Plan -AppDirectory '..\VODKA'

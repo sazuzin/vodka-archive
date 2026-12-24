@@ -196,7 +196,24 @@ function New-VodkaStartInfo([string] $Launcher,[string] $Browser) {
     return $info
 }
 
+function Select-VodkaWebViewChild($Processes,[int] $LauncherId) {
+    foreach ($view in $Processes) {
+        if ($view.ProcessName -eq 'msedgewebview2' -and $view.Parent.Id -eq $LauncherId) {
+            [pscustomobject]@{ ExecutablePath = $view.Path }
+        }
+    }
+}
+
 function Get-VodkaWebViewChild([int] $LauncherId) {
+    # PowerShell 7 exposes Parent directly. Keep the CIM path for Windows PowerShell.
+    if ($PSVersionTable.PSVersion.Major -ge 7) {
+        $self = Get-Process -Id $PID -ErrorAction Stop
+        if ($self.PSObject.Properties['Parent'] -and $self.Path -and $self.Parent.Id) {
+            $views = @(Get-Process -Name 'msedgewebview2' -ErrorAction SilentlyContinue)
+            Select-VodkaWebViewChild $views $LauncherId
+            return
+        }
+    }
     Get-CimInstance -ClassName Win32_Process -Filter "Name='msedgewebview2.exe' AND ParentProcessId=$LauncherId" -ErrorAction Stop
 }
 
@@ -263,7 +280,7 @@ function Invoke-VodkaIsolation([string] $Action,[string] $Directory) {
     }
     Assert-VodkaPrivateRuntime $targets[2].Path
     if ($Action -eq 'Plan') {
-        try { $null = Get-VodkaWebViewChild $PID } catch { throw 'Cannot inspect child processes. Start requires local CIM access.' }
+        try { $null = Get-VodkaWebViewChild $PID } catch { throw 'Cannot inspect child processes. Check process permissions or try PowerShell 7.' }
         Write-Output 'Preflight passed. No changes made.'
         return
     }
